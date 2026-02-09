@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
-import { TITANIC_PASSENGERS } from '../../../../shared/titanic-data';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { PassengerData } from '../../../../shared/models/titanic-data.model';
+import { PassengersService } from '../../../../services/passengers.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-table',
@@ -8,27 +9,53 @@ import { PassengerData } from '../../../../shared/models/titanic-data.model';
   styleUrl: './table.component.scss',
   standalone: false,
 })
-export class TableComponent {
-  public readonly dataOfPassengers: PassengerData[] = TITANIC_PASSENGERS
-  public currentPage: number = 1;
-  public readonly itemsPerPage: number = 15;
-  public totalPages: number = Math.ceil(this.dataOfPassengers.length / this.itemsPerPage);
+export class TableComponent implements OnInit, OnDestroy {
+  public dataOfPassengers: PassengerData[] = [];
+  private passengersSubscription = new Subscription();
+  public paginationInfo: { currentPage: number; totalPages: number } = { currentPage: 1, totalPages: 0 };
 
-  getPassengersForPage(): PassengerData[] {
-    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
-    const endIndex = startIndex + this.itemsPerPage;
-    return this.dataOfPassengers.slice(startIndex, endIndex);
+  // Inject Service
+  passengersService: PassengersService = inject(PassengersService);
+
+  ngOnInit(): void {
+    this.passengersSubscription = this.passengersService.allPassengers$.subscribe({
+      next: (passengers) => {
+        this.dataOfPassengers = passengers;
+        this.paginationInfo = this.passengersService.getPaginationInfo();
+        console.log('Passengers data updated:', this.dataOfPassengers);
+      },
+      error: (err) => {
+        console.error('Error fetching passengers data:', err);
+      },
+      complete: () => {
+        console.log('Passengers data subscription completed.');
+      }
+
+    });
+
   }
 
   goToNextPage(): void {
-    if (this.currentPage * this.itemsPerPage < this.dataOfPassengers.length) {
-      this.currentPage++;
-    }
+    this.passengersService.goToNextPage();
+    this.paginationInfo = this.passengersService.getPaginationInfo();
   }
 
   goToPreviousPage(): void {
-    if (this.currentPage > 1) {
-      this.currentPage--;
-    }
+    this.passengersService.goToPreviousPage();
+    this.paginationInfo = this.passengersService.getPaginationInfo();
+  }
+
+  goToFirstPage(): void {
+    this.passengersService.goToFirstPage();
+    this.paginationInfo = this.passengersService.getPaginationInfo();
+  }
+
+  goToLastPage(): void {
+    this.passengersService.goToLastPage();
+    this.paginationInfo = this.passengersService.getPaginationInfo();
+  }
+
+  ngOnDestroy(): void {
+    this.passengersSubscription.unsubscribe();
   }
 }
