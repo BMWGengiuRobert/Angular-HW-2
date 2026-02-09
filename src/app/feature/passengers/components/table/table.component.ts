@@ -3,6 +3,7 @@ import { PassengerData } from '../../../../shared/models/titanic-data.model';
 import { PassengersService } from '../../../../services/passengers.service';
 import { Subscription } from 'rxjs';
 import { SortParams } from '../../../../shared/models/sortParam.data';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-table',
@@ -17,7 +18,8 @@ export class TableComponent implements OnInit, OnDestroy {
   public sortParam: SortParams = 'NONE';
 
   // Inject Service
-  passengersService: PassengersService = inject(PassengersService);
+  private passengersService: PassengersService = inject(PassengersService);
+  private router = inject(Router);
 
   ngOnInit(): void {
     this.passengersSubscription = this.passengersService.allPassengers$.subscribe({
@@ -73,6 +75,10 @@ export class TableComponent implements OnInit, OnDestroy {
     }
 
     this.passengersService.sortByName(this.sortParam);
+  }
+
+  redirectToPassengerDetails(passengerId: number): void {
+    this.router.navigate(['/passenger', passengerId]);
   }
 
   ngOnDestroy(): void {

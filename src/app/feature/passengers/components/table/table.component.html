@@ -21,7 +21,7 @@
         </tr>
     </thead>
     <tbody>
-        <app-row *ngFor="let passenger of dataOfPassengers" [dataOfPassenger]="passenger"></app-row>
+        <app-row *ngFor="let passenger of dataOfPassengers" [dataOfPassenger]="passenger" (click)="redirectToPassengerDetails(passenger.passengerId)"></app-row>
     </tbody>
 </div>
 

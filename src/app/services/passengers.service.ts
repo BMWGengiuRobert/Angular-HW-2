@@ -94,4 +94,8 @@ export class PassengersService {
         };
     }
 
+    getPassengerById(id: number): PassengerData | undefined {
+        return this.rawPassengersData.find(passenger => passenger.passengerId === id);
+    }
+
 }

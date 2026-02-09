@@ -10,6 +10,7 @@ import { RowComponent } from './feature/passengers/components/row/row.component'
 import { SurvivorPipe } from './feature/passengers/pipes/survivor.pipe';
 import { CityPipe } from './feature/passengers/pipes/city.pipe';
 import { PassengerNamePipe } from './feature/passengers/pipes/passengerName.pipe';
+import { PassengerDetailsComponent } from './feature/passengers/components/passenger-details/passenger-details.component';
 
 const routes: Routes = [];
 
@@ -22,6 +23,7 @@ const routes: Routes = [];
     SurvivorPipe,
     CityPipe,
     PassengerNamePipe,
+    PassengerDetailsComponent
   ],
   imports: [
     BrowserModule,

@@ -1,0 +1,77 @@
+<div class="page-container">
+    <button (click)="goBack()">&larr; Back to Passengers</button>
+    <div class="card">
+        <div class="card__header">
+            <p>{{ passengerData?.name }}</p>
+            <p>Passenger #{{ passengerData?.passengerId }}</p>
+        </div>
+        <div class="card__section">
+            <div class="card__section__title">
+                <span>|</span>
+                <span>Personal Information</span>
+            </div>
+            <div class="card__section__content">
+                <div class="card__section__content__group">
+                    <p>SURVIVED:</p>
+                    <p>{{ passengerData?.survived ? 'Survived' : 'Deceased' }}</p>
+                </div>
+                <div class="card__section__content__group">
+                    <p>SEX:</p>
+                    <p>{{ capitalizeFirstLetter(passengerData?.sex) }}</p>
+                </div>
+                <div class="card__section__content__group">
+                    <p>AGE:</p>
+                    <p>{{ passengerData?.age }}</p>
+                </div>
+                <div class="card__section__content__group">
+                    <p>CLASS:</p>
+                    <p class="class-tag">{{ passengerData?.pclass }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="card__section">
+            <div class="card__section__title">
+                <span>|</span>
+                <span>Family Information</span>
+            </div>
+            <div class="card__section__content">
+                <div class="card__section__content__group">
+                    <p>SIBLINGS/SPOUSES ABROAD:</p>
+                    <p>{{ passengerData?.sibsp }}</p>
+                </div>
+                <div class="card__section__content__group">
+                    <p>PARENTS/CHILDREN ABROAD:</p>
+                    <p>{{ passengerData?.parch }}</p>
+                </div>
+                <div class="card__section__content__group">
+                    <p>TOTAL FAMILY MEMBERS:</p>
+                    <p>{{ computeTotalFamilyMembers() }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="card__section">
+            <div class="card__section__title">
+                <span>|</span>
+                <span>Ticket Information</span>
+            </div>
+            <div class="card__section__content">
+                <div class="card__section__content__group">
+                    <p>TICKET NUMBER:</p>
+                    <p class="ticket-tag">{{ passengerData?.ticket }}</p>
+                </div>
+                <div class="card__section__content__group">
+                    <p>FARE:</p>
+                    <p>£{{ passengerData?.fare }}</p>
+                </div>
+                <div class="card__section__content__group">
+                    <p>CABIN:</p>
+                    <p>{{ passengerData?.cabin || 'Not Assigned' }}</p>
+                </div>
+                <div class="card__section__content__group">
+                    <p>EMBARKED:</p>
+                    <p>{{ passengerData?.embarked || 'Not Assigned' | city }} </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
