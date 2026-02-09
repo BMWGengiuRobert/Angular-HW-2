@@ -2,19 +2,21 @@ import { Injectable } from "@angular/core";
 import { BehaviorSubject } from "rxjs";
 import { PassengerData } from "../shared/models/titanic-data.model";
 import { TITANIC_PASSENGERS } from "../shared/titanic-data";
+import { SortParams } from "../shared/models/sortParam.data";
 
 @Injectable({
     providedIn: 'root'
 })
 export class PassengersService {
-    readonly rawPassengersData: PassengerData[] = TITANIC_PASSENGERS;
+    readonly rawPassengersData: PassengerData[] = [...TITANIC_PASSENGERS];
+    private currentPassengersShownData: PassengerData[] = [...TITANIC_PASSENGERS];
     public currentPage: number = 1;
-    public readonly itemsPerPage: number = 15;
+    public itemsPerPage: number = 15;
     public totalPages: number = 0;
-    private allPassengers = new BehaviorSubject<PassengerData[]>(TITANIC_PASSENGERS);
+    private allPassengers = new BehaviorSubject<PassengerData[]>([]);
 
     allPassengers$ = this.allPassengers.asObservable();
-    
+
     constructor() {
         this.updateTableData();
     }
@@ -51,6 +53,27 @@ export class PassengersService {
         this.updateTableData();
     }
 
+    sortByName(order: SortParams): void {
+        if (order === 'NONE') {
+            this.currentPassengersShownData = [...this.rawPassengersData];
+        } else {
+            this.currentPassengersShownData.sort((a, b) => {
+                const nameA = a.name ? a.name.toLowerCase() : '';
+                const nameB = b.name ? b.name.toLowerCase() : '';
+
+                if (order === 'ASC') {
+                    return nameA.localeCompare(nameB);
+                } else {
+                    return nameB.localeCompare(nameA);
+                }
+            });
+        }
+
+        //this.currentPage = 1;
+
+        this.updateTableData();
+    }
+
     getPassengersForPage(): PassengerData[] {
         const startIndex = (this.currentPage - 1) * this.itemsPerPage;
         const endIndex = startIndex + this.itemsPerPage;
@@ -60,7 +83,7 @@ export class PassengersService {
     updateTableData(): void {
         const startIndex = (this.currentPage - 1) * this.itemsPerPage;
         const endIndex = startIndex + this.itemsPerPage;
-        const passengersForCurrentPage = this.rawPassengersData.slice(startIndex, endIndex);
+        const passengersForCurrentPage = this.currentPassengersShownData.slice(startIndex, endIndex);
         this.setPassengers(passengersForCurrentPage);
     }
 

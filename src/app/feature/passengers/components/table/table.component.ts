@@ -2,8 +2,7 @@ import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { PassengerData } from '../../../../shared/models/titanic-data.model';
 import { PassengersService } from '../../../../services/passengers.service';
 import { Subscription } from 'rxjs';
-
-type SortParams = 'NONE' | 'ASC' | 'DESC';
+import { SortParams } from '../../../../shared/models/sortParam.data';
 
 @Component({
   selector: 'app-table',
@@ -72,6 +71,8 @@ export class TableComponent implements OnInit, OnDestroy {
       default:
         this.sortParam = 'NONE';
     }
+
+    this.passengersService.sortByName(this.sortParam);
   }
 
   ngOnDestroy(): void {
