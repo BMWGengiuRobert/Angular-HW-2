@@ -3,6 +3,8 @@ import { PassengerData } from '../../../../shared/models/titanic-data.model';
 import { PassengersService } from '../../../../services/passengers.service';
 import { Subscription } from 'rxjs';
 
+type SortParams = 'NONE' | 'ASC' | 'DESC';
+
 @Component({
   selector: 'app-table',
   templateUrl: './table.component.html',
@@ -13,6 +15,7 @@ export class TableComponent implements OnInit, OnDestroy {
   public dataOfPassengers: PassengerData[] = [];
   private passengersSubscription = new Subscription();
   public paginationInfo: { currentPage: number; totalPages: number } = { currentPage: 1, totalPages: 0 };
+  public sortParam: SortParams = 'NONE';
 
   // Inject Service
   passengersService: PassengersService = inject(PassengersService);
@@ -53,6 +56,22 @@ export class TableComponent implements OnInit, OnDestroy {
   goToLastPage(): void {
     this.passengersService.goToLastPage();
     this.paginationInfo = this.passengersService.getPaginationInfo();
+  }
+
+  changeSortParam(): void {
+    switch (this.sortParam) {
+      case 'NONE':
+        this.sortParam = 'ASC';
+        break;
+      case 'ASC':
+        this.sortParam = 'DESC';
+        break;
+      case 'DESC':
+        this.sortParam = 'NONE';
+        break;
+      default:
+        this.sortParam = 'NONE';
+    }
   }
 
   ngOnDestroy(): void {

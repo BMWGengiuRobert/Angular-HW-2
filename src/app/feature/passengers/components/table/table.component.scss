@@ -25,18 +25,53 @@
                     border-right: none;
                 }
 
-                &:nth-child(1) { width: var(--col-id-width); }
-                &:nth-child(2) { width: var(--col-survived-width); }
-                &:nth-child(3) { width: var(--col-pclass-width); }
-                &:nth-child(4) { width: var(--col-name-width); }
-                &:nth-child(5) { width: var(--col-sex-width); }
-                &:nth-child(6) { width: var(--col-age-width); }
-                &:nth-child(7) { width: var(--col-sibsp-width); }
-                &:nth-child(8) { width: var(--col-parch-width); }
-                &:nth-child(9) { width: var(--col-ticket-width); }
-                &:nth-child(10) { width: var(--col-fare-width); }
-                &:nth-child(11) { width: var(--col-cabin-width); }
-                &:nth-child(12) { width: var(--col-embarked-width); }
+                &:nth-child(1) {
+                    width: var(--col-id-width);
+                }
+
+                &:nth-child(2) {
+                    width: var(--col-survived-width);
+                }
+
+                &:nth-child(3) {
+                    width: var(--col-pclass-width);
+                }
+
+                &:nth-child(4) {
+                    width: var(--col-name-width);
+                }
+
+                &:nth-child(5) {
+                    width: var(--col-sex-width);
+                }
+
+                &:nth-child(6) {
+                    width: var(--col-age-width);
+                }
+
+                &:nth-child(7) {
+                    width: var(--col-sibsp-width);
+                }
+
+                &:nth-child(8) {
+                    width: var(--col-parch-width);
+                }
+
+                &:nth-child(9) {
+                    width: var(--col-ticket-width);
+                }
+
+                &:nth-child(10) {
+                    width: var(--col-fare-width);
+                }
+
+                &:nth-child(11) {
+                    width: var(--col-cabin-width);
+                }
+
+                &:nth-child(12) {
+                    width: var(--col-embarked-width);
+                }
             }
         }
     }
@@ -93,4 +128,24 @@
         min-width: 120px;
         text-align: center;
     }
+}
+
+.arrow {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 6px solid #fff;
+
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 1;
+}
+
+.arrow.desc {
+    transform: rotate(180deg);
+}
+
+.arrow.none {
+    opacity: 0;
 }
